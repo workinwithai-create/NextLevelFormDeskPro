@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NextLevelFormDeskPro — True Next-Level Multi-Chair Form Desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="container">
+  <h1>NextLevelFormDeskPro</h1>
+  <p class="subtitle">True next-level multi-chair form desk: piano chord bed + scale-locked melody + bass lock + drum pocket. Form-aware recipes, live transposition, exact folded-tail 48 kHz 24-bit WAV + multi-track MIDI. Your BPM, key, and 4-chord progression first.</p>
+  <div id="progress">Tap Play to start audio and load samples</div>
+  <div id="status">Stopped</div>
+  <div id="currentChord">—</div>
+  <div class="playhead-wrap"><div id="playhead"></div></div>
+  <div class="controls">
+    <label>BPM <input type="number" id="bpm" min="60" max="180" value="92" style="width:80px"></label>
+    <label>Key <select id="key">
+      <option value="0">C</option><option value="1">C#</option><option value="2">D</option><option value="3">D#</option>
+      <option value="4">E</option><option value="5">F</option><option value="6">F#</option><option value="7">G</option>
+      <option value="8">G#</option><option value="9">A</option><option value="10">A#</option><option value="11">B</option>
+    </select></label>
+    <label>Chords <input type="text" id="chords" value="Am F C G" placeholder="Am F C G" style="width:220px"></label>
+    <label>Bars <select id="bars"><option value="4">4</option><option value="8" selected>8</option><option value="16">16</option><option value="32">32</option></select></label>
+    <label>Recipe <select id="recipe">
+      <option value="summit">Summit Hook</option>
+      <option value="form">Form Build</option>
+      <option value="lock">Bass Lock</option>
+      <option value="walk">Bass Walk</option>
+      <option value="sparse">Sparse Verse</option>
+    </select></label>
+  </div>
+  <div class="part-controls">
+    <label><input type="checkbox" id="muteChords"> Mute Chords</label>
+    <label>Chord Vol <input type="range" id="volChords" min="0" max="100" value="40"></label>
+    <label><input type="checkbox" id="muteMelody"> Mute Melody</label>
+    <label>Melody Vol <input type="range" id="volMelody" min="0" max="100" value="70"></label>
+    <label><input type="checkbox" id="muteBass"> Mute Bass</label>
+    <label>Bass Vol <input type="range" id="volBass" min="0" max="100" value="60"></label>
+    <label><input type="checkbox" id="muteDrums"> Mute Drums</label>
+    <label>Drums Vol <input type="range" id="volDrums" min="0" max="100" value="50"></label>
+  </div>
+  <div>
+    <button id="play">Play</button>
+    <button id="stop">Stop</button>
+    <button id="exportWav">Export WAV (loop, folded tail)</button>
+    <button id="exportWavTail">Export WAV (with tail)</button>
+    <button id="exportMid">Export MIDI</button>
+  </div>
+  <p class="note">On iOS the silent switch mutes Web Audio. Changes to BPM, key, chords, recipe, mutes, or volumes apply within one bar while playing. Export is exactly the bar length at 48 kHz 24-bit, first downbeat at sample 0, seamless loop by folding the ring-out tail. Peak ≤ −1 dBFS. Matching multi-track MIDI. Hardware MIDI accepted for live scale-locked melody. Free.</p>
+  <div id="midiStatus">MIDI: not connected (on-screen fallback only if no keyboard)</div>
+</div>
+<script src="./script.js"></script>
+</body>
+</html>
